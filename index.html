@@ -25,6 +25,11 @@
             --border: #e9ede8;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 25px;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: var(--background);
@@ -41,7 +46,7 @@
             cursor: pointer;
         }
 
-        /* HEADER */
+        /* DESKTOP HEADER */
 
         .header {
             width: 100%;
@@ -118,6 +123,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        /* MOBILE LOGO */
+
+        .mobile-brand {
+            display: none;
+        }
+
+        /* MOBILE NAVBAR */
+
+        .mobile-nav {
+            display: none;
         }
 
         /* MAIN */
@@ -197,7 +214,7 @@
             border-radius: 22px;
         }
 
-        /* CATEGORIES */
+        /* SECTIONS */
 
         .section {
             margin-top: 55px;
@@ -220,6 +237,8 @@
             font-size: 13px;
             font-weight: 600;
         }
+
+        /* CATEGORIES */
 
         .categories {
             display: grid;
@@ -397,36 +416,103 @@
             margin-top: 10px;
         }
 
-        /* MOBILE NAVBAR */
+        /* CART MODAL */
 
-        .mobile-nav {
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.4);
+            z-index: 10000;
             display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
         }
+
+        .cart-overlay.show {
+            display: flex;
+        }
+
+        .cart-modal {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border-radius: 22px;
+            padding: 25px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .cart-close {
+            border: none;
+            background: #f0f2ef;
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .cart-total {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+        }
+
+        .cart-empty {
+            color: var(--muted);
+            text-align: center;
+            padding: 25px 0;
+        }
+
+        /* MOBILE DESIGN */
 
         @media (max-width: 768px) {
 
+            /* Desktop header butunlay yo'qoladi */
             .header {
-                position: relative;
-            }
-
-            .header-inner {
-                height: 65px;
-                padding: 0 18px;
-            }
-
-            .desktop-nav {
                 display: none;
             }
 
+            /* Logo saytning o'z fonida o'rtada */
+            .mobile-brand {
+                display: flex;
+                width: 100%;
+                justify-content: center;
+                align-items: center;
+                padding: 24px 0 5px;
+                background: transparent;
+            }
+
+            .mobile-brand .logo {
+                font-size: 30px;
+                letter-spacing: -2px;
+            }
+
+            /* Pastki navbar */
             .mobile-nav {
                 display: flex;
                 position: fixed;
                 left: 0;
                 right: 0;
                 bottom: 0;
-                top: auto;
                 width: 100%;
-                height: calc(68px + env(safe-area-inset-bottom));
+                height: calc(70px + env(safe-area-inset-bottom));
                 padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
                 background: rgba(255,255,255,.97);
                 border-top: 1px solid var(--border);
@@ -459,13 +545,57 @@
                 color: var(--primary);
             }
 
-            /* Sayt navbar ostiga kirib ketmasligi uchun */
+            /* Savatcha belgisi */
+            .mobile-cart-button {
+                position: fixed;
+                right: 15px;
+                bottom: calc(80px + env(safe-area-inset-bottom));
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                border: none;
+                background: var(--primary);
+                color: white;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                box-shadow: 0 5px 18px rgba(55,107,82,.25);
+            }
+
+            .mobile-cart-button.visible {
+                display: flex;
+            }
+
+            .mobile-cart-button svg {
+                width: 21px;
+                height: 21px;
+            }
+
+            .mobile-cart-count {
+                position: absolute;
+                top: -5px;
+                right: -5px;
+                min-width: 20px;
+                height: 20px;
+                padding: 0 5px;
+                border-radius: 20px;
+                background: #e45c4c;
+                color: white;
+                border: 2px solid white;
+                font-size: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+            }
+
             body {
-                padding-bottom: calc(75px + env(safe-area-inset-bottom));
+                padding-bottom: calc(85px + env(safe-area-inset-bottom));
             }
 
             .container {
-                padding: 22px 16px;
+                padding: 20px 16px;
             }
 
             .hero {
@@ -563,11 +693,11 @@
 
 <body>
 
-    <!-- HEADER -->
+    <!-- DESKTOP HEADER -->
     <header class="header">
         <div class="header-inner">
 
-            <a href="#" class="logo">PETLY.</a>
+            <a href="#home" class="logo">PETLY.</a>
 
             <nav class="desktop-nav">
                 <a href="#home" class="active">Bosh sahifa</a>
@@ -577,17 +707,23 @@
             </nav>
 
             <div class="header-actions">
-                <button class="icon-button" aria-label="Savat" onclick="showCart()">
+                <button class="icon-button" onclick="showCart()" aria-label="Savatcha">
                     <i data-lucide="shopping-bag"></i>
-                    <span class="cart-count" id="cartCount">0</span>
+                    <span class="cart-count" id="desktopCartCount">0</span>
                 </button>
             </div>
 
         </div>
     </header>
 
-    <!-- MOBILE NAVBAR -->
+    <!-- MOBILE LOGO -->
+    <div class="mobile-brand">
+        <a href="#home" class="logo">PETLY.</a>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVBAR -->
     <nav class="mobile-nav">
+
         <a href="#home" class="active">
             <i data-lucide="house"></i>
             <span>Bosh sahifa</span>
@@ -607,15 +743,30 @@
             <i data-lucide="user-round"></i>
             <span>Biz haqimizda</span>
         </a>
+
     </nav>
 
-    <!-- MAIN CONTENT -->
+    <!-- MOBILE CART FLOATING BUTTON -->
+    <button
+        class="mobile-cart-button"
+        id="mobileCartButton"
+        onclick="showCart()"
+        aria-label="Savatchani ochish"
+    >
+        <i data-lucide="shopping-bag"></i>
+        <span class="mobile-cart-count" id="mobileCartCount">0</span>
+    </button>
+
+    <!-- MAIN -->
     <main id="home">
+
         <div class="container">
 
             <!-- HERO -->
             <section class="hero">
+
                 <div class="hero-content">
+
                     <span class="hero-label">PETLY ONLINE STORE</span>
 
                     <h1>Uy hayvoningiz uchun eng yaxshisi</h1>
@@ -629,6 +780,7 @@
                         Xarid qilish
                         <i data-lucide="arrow-right"></i>
                     </a>
+
                 </div>
 
                 <img
@@ -636,13 +788,15 @@
                     src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900"
                     alt="It"
                 >
+
             </section>
 
             <!-- CATEGORIES -->
             <section class="section" id="categories">
+
                 <div class="section-heading">
                     <h2>Kategoriyalar</h2>
-                    <a href="#products">Barchasi</a>
+                    <a href="#products" onclick="filterProducts('Barchasi')">Barchasi</a>
                 </div>
 
                 <div class="categories">
@@ -688,6 +842,7 @@
                     </div>
 
                 </div>
+
             </section>
 
             <!-- PRODUCTS -->
@@ -695,9 +850,7 @@
 
                 <div class="section-heading">
                     <h2>Ommabop mahsulotlar</h2>
-                    <a href="#products" onclick="filterProducts('Barchasi')">
-                        Barchasi
-                    </a>
+                    <a href="#products" onclick="filterProducts('Barchasi')">Barchasi</a>
                 </div>
 
                 <div class="product-tools">
@@ -795,13 +948,16 @@
             </section>
 
         </div>
+
     </main>
 
     <!-- FOOTER -->
     <footer id="about">
+
         <div class="footer-inner">
+
             <div>
-                <a href="#" class="logo" style="color:white;">PETLY.</a>
+                <a href="#home" class="logo" style="color:white;">PETLY.</a>
                 <p>Uy hayvonlari uchun sifatli mahsulotlar do'koni.</p>
             </div>
 
@@ -810,43 +966,167 @@
                 <p>Telefon: +998 90 000 00 00</p>
                 <p>Email: info@petly.uz</p>
             </div>
+
         </div>
+
     </footer>
+
+    <!-- CART MODAL -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+
+        <div class="cart-modal">
+
+            <div class="cart-header">
+                <h2>Savatcha</h2>
+
+                <button class="cart-close" onclick="closeCart()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-total" id="cartTotal" style="display:none;">
+                <span>Jami:</span>
+                <span id="totalPrice">0 so'm</span>
+            </div>
+
+        </div>
+
+    </div>
 
     <script>
         lucide.createIcons();
 
         let cart = [];
 
+        /* SAVATCHAGA MAHSULOT QO'SHISH */
+
         function addToCart(name, price) {
-            cart.push({ name, price });
 
-            document.getElementById("cartCount").textContent = cart.length;
-        }
-
-        function showCart() {
-            if (cart.length === 0) {
-                alert("Savatingiz hozircha bo'sh.");
-                return;
-            }
-
-            let message = "Savatingiz:\n\n";
-            let total = 0;
-
-            cart.forEach((item, index) => {
-                message += `${index + 1}. ${item.name} — ${item.price.toLocaleString("uz-UZ")} so'm\n`;
-                total += item.price;
+            cart.push({
+                name: name,
+                price: price
             });
 
-            message += `\nJami: ${total.toLocaleString("uz-UZ")} so'm`;
+            updateCart();
 
-            alert(message);
         }
 
+        /* SAVATCHANI YANGILASH */
+
+        function updateCart() {
+
+            const count = cart.length;
+
+            document.getElementById("desktopCartCount").textContent = count;
+            document.getElementById("mobileCartCount").textContent = count;
+
+            const mobileButton = document.getElementById("mobileCartButton");
+
+            if (count > 0) {
+                mobileButton.classList.add("visible");
+            } else {
+                mobileButton.classList.remove("visible");
+            }
+
+        }
+
+        /* SAVATCHANI OCHISH */
+
+        function showCart() {
+
+            const overlay = document.getElementById("cartOverlay");
+            const cartItems = document.getElementById("cartItems");
+            const cartTotal = document.getElementById("cartTotal");
+
+            if (cart.length === 0) {
+
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        Savatchangiz hozircha bo'sh.
+                    </div>
+                `;
+
+                cartTotal.style.display = "none";
+
+            } else {
+
+                let total = 0;
+
+                cartItems.innerHTML = cart.map((item, index) => {
+
+                    total += item.price;
+
+                    return `
+                        <div class="cart-item">
+                            <div>
+                                <strong>${item.name}</strong>
+                                <p style="color:#777;margin-top:5px;">
+                                    ${item.price.toLocaleString("uz-UZ")} so'm
+                                </p>
+                            </div>
+
+                            <button
+                                onclick="removeFromCart(${index})"
+                                style="border:none;background:none;color:#c44;"
+                                aria-label="O'chirish"
+                            >
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </div>
+                    `;
+
+                }).join("");
+
+                document.getElementById("totalPrice").textContent =
+                    total.toLocaleString("uz-UZ") + " so'm";
+
+                cartTotal.style.display = "flex";
+
+            }
+
+            overlay.classList.add("show");
+
+            lucide.createIcons();
+
+        }
+
+        /* SAVATCHADAN O'CHIRISH */
+
+        function removeFromCart(index) {
+
+            cart.splice(index, 1);
+
+            updateCart();
+            showCart();
+
+        }
+
+        /* SAVATCHANI YOPISH */
+
+        function closeCart() {
+
+            document.getElementById("cartOverlay").classList.remove("show");
+
+        }
+
+        function closeCartOutside(event) {
+
+            if (event.target.id === "cartOverlay") {
+                closeCart();
+            }
+
+        }
+
+        /* KATEGORIYA FILTRI */
+
         function filterProducts(category) {
+
             const products = document.querySelectorAll(".product");
 
             products.forEach(product => {
+
                 if (
                     category === "Barchasi" ||
                     product.dataset.category === category
@@ -855,16 +1135,19 @@
                 } else {
                     product.style.display = "none";
                 }
+
             });
 
             document.getElementById("searchInput").value = "";
+
             checkEmpty();
-            document.getElementById("products").scrollIntoView({
-                behavior: "smooth"
-            });
+
         }
 
+        /* MAHSULOT QIDIRISH */
+
         function searchProducts() {
+
             const query = document
                 .getElementById("searchInput")
                 .value
@@ -873,32 +1156,45 @@
             const products = document.querySelectorAll(".product");
 
             products.forEach(product => {
+
                 const name = product.querySelector("h3").textContent.toLowerCase();
 
                 product.style.display = name.includes(query) ? "" : "none";
+
             });
 
             checkEmpty();
+
         }
 
+        /* BO'SH NATIJA */
+
         function checkEmpty() {
+
             const visibleProducts = [...document.querySelectorAll(".product")]
                 .filter(product => product.style.display !== "none");
 
             document.getElementById("emptyMessage").style.display =
                 visibleProducts.length === 0 ? "block" : "none";
+
         }
 
-        /* MOBILE NAVBAR ACTIVE STATE */
+        /* MOBIL NAVBAR ACTIVE HOLATI */
 
         const navLinks = document.querySelectorAll(".mobile-nav a");
 
         navLinks.forEach(link => {
+
             link.addEventListener("click", () => {
+
                 navLinks.forEach(item => item.classList.remove("active"));
+
                 link.classList.add("active");
+
             });
+
         });
+
     </script>
 
 </body>
